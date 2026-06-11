@@ -1,0 +1,19 @@
+spring:
+  webflux:
+    base-url: http://localhost:8080
+  resilience4j:
+    circuitbreaker:
+      instances:
+        eventProcessing:
+          register-health-indicator: true
+          failure-rate-threshold: 50
+          wait-duration-in-open-state: 60000
+    retry:
+      instances:
+        eventProcessing:
+          max-attempts: 3
+          interval: 500
+    timelimiter:
+      instances:
+        eventProcessing:
+          timeout-duration: 1000
